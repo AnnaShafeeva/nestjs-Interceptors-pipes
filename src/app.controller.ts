@@ -1,7 +1,13 @@
-import { Body, Controller, Get, Post, UsePipes } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Post,
+  UsePipes,
+  ValidationPipe,
+} from '@nestjs/common';
 import { AppService } from './app.service';
 import { CreateUserDto } from './user.dto';
-import { ValidateUserPipe } from './validation.pipe';
 
 @Controller()
 export class AppController {
@@ -13,11 +19,11 @@ export class AppController {
   }
 
   @Post('users')
-  @UsePipes(ValidateUserPipe)
-  createUser(@Body() body: CreateUserDto) {
+  @UsePipes(ValidationPipe)
+  createUser(@Body() userData: CreateUserDto) {
     return {
       message: 'Пользователь успешно создан',
-      user: body,
+      user: userData,
     };
   }
 }
